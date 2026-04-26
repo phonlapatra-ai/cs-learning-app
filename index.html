@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Management System - Computational Thinking</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap');
+
+        :root {
+            --primary: #38bdf8;
+            --primary-dark: #0284c7;
+            --secondary: #818cf8;
+            --bg-dark: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.6);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(56, 189, 248, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(129, 140, 248, 0.15) 0%, transparent 50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: var(--text-main);
+        }
+
+        /* Phone Frame */
+        .phone-frame {
+            width: 375px;
+            height: 780px;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: 45px;
+            box-shadow: 0 50px 100px -20px rgba(0,0,0,0.8), inset 0 0 0 1px rgba(255,255,255,0.1);
+            border: 8px solid #1e293b;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Dynamic Island / Notch Mockup */
+        .phone-frame::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 30px;
+            background: #000;
+            border-radius: 20px;
+            z-index: 100;
+        }
+
+        .screen {
+            display: none;
+            padding: 60px 25px 25px 25px; /* Added top padding for notch */
+            height: 100%;
+            overflow-y: auto;
+            box-sizing: border-box;
+            scrollbar-width: none;
+        }
+        .screen::-webkit-scrollbar { display: none; }
+
+        .screen.active {
+            display: block;
+            animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Box & Logo */
+        .hero-box {
+            width: 100%;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(129, 140, 248, 0.1));
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            box-sizing: border-box;
+        }
+
+        .logo-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top;
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+            margin-bottom: 15px;
+            background-color: white; /* เผื่อภาพเป็นพื้นหลังใส */
+        }
+
+        h2 { text-align: center; font-weight: 600; font-size: 24px; margin-bottom: 25px; color: var(--primary); }
+
+        /* Inputs & Buttons */
+        .input-field {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            color: white;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+            background: rgba(15, 23, 42, 0.9);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border-radius: 16px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-main { 
+            background: linear-gradient(135deg, var(--primary), var(--secondary)); 
+            color: #fff; 
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+        }
+        .btn-main:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4); }
+
+        .btn-outline { 
+            background: rgba(255,255,255,0.05); 
+            border: 1px solid rgba(255,255,255,0.1); 
+            color: var(--text-main);
+            margin-top: 15px;
+        }
+        .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            color: var(--text-dim);
+            margin-top: 25px;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .back-link:hover { color: var(--text-main); }
+
+        /* Dashboard & Cards */
+        .profile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .lesson-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .lesson-card {
+            background: linear-gradient(180deg, var(--card-bg), rgba(15, 23, 42, 0.8));
+            padding: 25px 15px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .lesson-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(56, 189, 248, 0.3);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        /* ปรับสีไอคอนแต่ละบทให้ดูมีสีสันขึ้น */
+        .lesson-card:nth-child(1) .icon-circle { background: rgba(56, 189, 248, 0.2); color: #38bdf8; }
+        .lesson-card:nth-child(2) .icon-circle { background: rgba(16, 185, 129, 0.2); color: #10b981; }
+        .lesson-card:nth-child(3) .icon-circle { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
+        .lesson-card:nth-child(4) .icon-circle { background: rgba(236, 72, 153, 0.2); color: #ec4899; }
+
+        .icon-circle {
+            width: 55px; height: 55px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 24px;
+        }
+
+        /* Certificate System Styling */
+        .cert-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .cert-item {
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.3s;
+        }
+
+        .cert-item.unlocked {
+            border-left: 4px solid var(--success);
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.1), transparent);
+        }
+
+        .cert-item.locked {
+            opacity: 0.6;
+            border-left: 4px solid var(--text-dim);
+            filter: grayscale(100%);
+        }
+
+        .cert-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cert-icon {
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-download {
+            padding: 8px 15px;
+            border-radius: 10px;
+            border: none;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        
+        .unlocked .btn-download { background: var(--primary); color: #fff; box-shadow: 0 2px 10px rgba(56, 189, 248, 0.3); }
+        .locked .btn-download { background: rgba(255,255,255,0.1); color: var(--text-dim); cursor: not-allowed; }
+
+    </style>
+</head>
+<body>
+
+<div class="phone-frame">
+    <div id="login" class="screen active">
+        <div class="hero-box">
+            <img src="logo.png.png" alt="CS Logo" class="logo-img">
+            <p style="margin-top: 5px; font-weight: 600; font-size: 18px; color: #fff; letter-spacing: 1px;">CS Online Learning</p>
+            <p style="font-size: 12px; color: var(--text-dim); margin-top: 5px;">ระบบเรียนรู้วิทยาการคำนวณ</p>
+        </div>
+        <h2>เข้าสู่ระบบ</h2>
+        <input type="text" class="input-field" placeholder="ชื่อผู้ใช้งาน">
+        <input type="password" class="input-field" placeholder="รหัสผ่าน">
+        <button class="btn btn-main" onclick="navigate('index')">เข้าสู่ระบบ ❯</button>
+        <div style="text-align: center; margin-top: 25px; font-size: 14px;">
+            <span style="color: var(--text-dim);">ยังไม่มีบัญชี?</span> 
+            <a onclick="navigate('register')" style="color: var(--primary); cursor: pointer; font-weight: 500; text-decoration: underline;">ลงทะเบียนที่นี่</a>
+        </div>
+    </div>
+
+    <div id="register" class="screen">
+        <h2>สร้างบัญชีผู้เรียน</h2>
+        <input type="text" class="input-field" placeholder="ชื่อ-นามสกุล">
+        <input type="text" class="input-field" placeholder="ชั้น / เลขที่">
+        <input type="text" class="input-field" placeholder="รหัสนักเรียน">
+        <input type="password" class="input-field" placeholder="รหัสผ่าน">
+        <button class="btn btn-main" onclick="navigate('login')">ลงทะเบียนสมาชิก</button>
+        <button class="btn btn-outline" onclick="navigate('login')">❮ ย้อนกลับไปหน้าล็อกอิน</button>
+    </div>
+
+    <div id="index" class="screen">
+        <div class="profile-header">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <img src="logo.png.png" alt="Profile" style="width: 45px; height: 45px; border-radius: 50%; border: 2px solid var(--primary); object-fit: cover; object-position: top; background: #fff;">
+                <div>
+                    <p style="color: var(--text-dim); margin: 0; font-size: 12px;">สวัสดีผู้เรียน,</p>
+                    <b style="font-size: 16px; color: #fff;">ด.ช. สมชาย สายเขียน</b>
+                </div>
+            </div>
+        </div>
+
+        <div class="lesson-grid">
+            <div class="lesson-card" onclick="navigate('lesson')">
+                <div class="icon-circle">🧩</div>
+                <div style="font-size: 15px; font-weight: 500;">บทที่ 1</div>
+                <div style="font-size: 11px; color: var(--text-dim); margin-top: 5px;">Decomposition</div>
+            </div>
+            <div class="lesson-card" onclick="navigate('lesson')">
+                <div class="icon-circle">🔍</div>
+                <div style="font-size: 15px; font-weight: 500;">บทที่ 2</div>
+                <div style="font-size: 11px; color: var(--text-dim); margin-top: 5px;">Pattern Recog.</div>
+            </div>
+            <div class="lesson-card" onclick="navigate('lesson')">
+                <div class="icon-circle">💡</div>
+                <div style="font-size: 15px; font-weight: 500;">บทที่ 3</div>
+                <div style="font-size: 11px; color: var(--text-dim); margin-top: 5px;">Abstraction</div>
+            </div>
+            <div class="lesson-card" onclick="navigate('lesson')">
+                <div class="icon-circle">⚙️</div>
+                <div style="font-size: 15px; font-weight: 500;">บทที่ 4</div>
+                <div style="font-size: 11px; color: var(--text-dim); margin-top: 5px;">Algorithms</div>
+            </div>
+        </div>
+
+        <button class="btn btn-main" style="margin-top: 30px; background: linear-gradient(135deg, #10b981, #059669);" onclick="navigate('certificate-hub')">
+            🎓 ดาวน์โหลดเกียรติบัตร
+        </button>
+        <a class="back-link" onclick="navigate('login')" style="color: var(--danger);">ออกจากระบบ</a>
+    </div>
+
+    <div id="certificate-hub" class="screen">
+        <h2>คลังเกียรติบัตร</h2>
+        <p style="color: var(--text-dim); font-size: 13px; text-align: center; margin-top: -15px;">คุณสามารถดาวน์โหลดได้เมื่อเรียนจบและผ่านแบบทดสอบในแต่ละบท</p>
+
+        <div class="cert-list">
+            <div class="cert-item unlocked">
+                <div class="cert-info">
+                    <div class="cert-icon">🏆</div>
+                    <div>
+                        <b style="font-size: 14px;">บทที่ 1: Decomposition</b>
+                        <p style="margin: 0; font-size: 12px; color: var(--success);">ผ่านเกณฑ์แล้ว</p>
+                    </div>
+                </div>
+                <button class="btn-download" onclick="alert('กำลังดาวน์โหลดเกียรติบัตรบทที่ 1...')">โหลด</button>
+            </div>
+
+            <div class="cert-item locked">
+                <div class="cert-info">
+                    <div class="cert-icon">🔒</div>
+                    <div>
+                        <b style="font-size: 14px;">บทที่ 2: Pattern Recog.</b>
+                        <p style="margin: 0; font-size: 12px; color: var(--text-dim);">ยังเรียนไม่จบ</p>
+                    </div>
+                </div>
+                <button class="btn-download" disabled>ล็อค</button>
+            </div>
+
+            <div class="cert-item locked">
+                <div class="cert-info">
+                    <div class="cert-icon">🔒</div>
+                    <div>
+                        <b style="font-size: 14px;">บทที่ 3: Abstraction</b>
+                        <p style="margin: 0; font-size: 12px; color: var(--text-dim);">ยังเรียนไม่จบ</p>
+                    </div>
+                </div>
+                <button class="btn-download" disabled>ล็อค</button>
+            </div>
+        </div>
+
+        <button class="btn btn-outline" style="margin-top: 30px;" onclick="navigate('index')">❮ กลับหน้าหลัก</button>
+    </div>
+
+    <div id="lesson" class="screen">
+        <div style="background: linear-gradient(90deg, rgba(56, 189, 248, 0.15), transparent); padding: 18px; border-radius: 16px; border-left: 4px solid var(--primary); margin-bottom: 25px;">
+            <b style="color: var(--primary); font-size: 18px;">Unit 1: Decomposition</b>
+            <p style="font-size: 13px; margin: 5px 0 0 0; color: var(--text-dim);">การแยกย่อยปัญหาใหญ่ให้เป็นส่วนเล็ก</p>
+        </div>
+        
+        <div style="width:100%; height:200px; background: rgba(0,0,0,0.5); border-radius: 20px; margin-bottom: 25px; display:flex; align-items:center; justify-content:center; border: 1px solid rgba(255,255,255,0.1); box-shadow: inset 0 0 20px rgba(0,0,0,0.5);">
+            <div style="text-align: center;">
+                <span style="font-size: 30px;">▶️</span>
+                <p style="color: var(--text-dim); font-size: 12px; margin-top: 10px;">วิดีโอประกอบการสอน</p>
+            </div>
+        </div>
+
+        <p style="font-size: 14px; line-height: 1.8; color: #cbd5e1; text-align: justify;">
+            แนวคิดเชิงคำนวณคือกระบวนการแก้ปัญหาอย่างมีระบบ การแยกย่อย (Decomposition) ช่วยให้เรามองเห็นโครงสร้างที่แท้จริงของปัญหา ทำให้จัดการกับส่วนย่อยๆ ได้ง่ายขึ้น...
+        </p>
+
+        <button class="btn btn-main" style="margin-top: 20px;" onclick="navigate('post-test')">ทำแบบทดสอบเพื่อรับเกียรติบัตร 📝</button>
+        <button class="btn btn-outline" onclick="navigate('index')">❮ กลับหน้าหลัก</button>
+    </div>
+
+    <div id="post-test" class="screen">
+        <h2>แบบทดสอบท้ายบท</h2>
+        <div style="background: var(--card-bg); padding: 25px; border-radius: 20px; margin-bottom: 25px; border: 1px solid rgba(255,255,255,0.05);">
+            <p style="font-size: 15px; margin-top: 0; color: #fff; line-height: 1.5;">1. หากต้องการซ่อมจักรยาน ขั้นตอนแรกตามหลัก Decomposition คืออะไร?</p>
+            <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 20px;">
+                <label style="font-size: 14px; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 12px; cursor: pointer; display: flex; align-items: center; gap: 10px; border: 1px solid rgba(255,255,255,0.05);">
+                    <input type="radio" name="q1"> ก. ซื้อจักรยานคันใหม่
+                </label>
+                <label style="font-size: 14px; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 12px; cursor: pointer; display: flex; align-items: center; gap: 10px; border: 1px solid rgba(255,255,255,0.05);">
+                    <input type="radio" name="q1"> ข. แยกชิ้นส่วนเพื่อตรวจเช็คทีละส่วน
+                </label>
+                <label style="font-size: 14px; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 12px; cursor: pointer; display: flex; align-items: center; gap: 10px; border: 1px solid rgba(255,255,255,0.05);">
+                    <input type="radio" name="q1"> ค. ปั่นต่อไปเรื่อยๆ จนกว่าจะพัง
+                </label>
+            </div>
+        </div>
+        <button class="btn btn-main" onclick="alert('บันทึกคำตอบเรียบร้อย! คุณผ่านเกณฑ์การทดสอบ'); navigate('certificate-hub')">ส่งคำตอบ</button>
+        <button class="btn btn-outline" onclick="navigate('lesson')">❮ ย้อนกลับ</button>
+    </div>
+</div>
+
+<script>
+    function navigate(screenId) {
+        // ซ่อนทุกหน้า
+        const screens = document.querySelectorAll('.screen');
+        screens.forEach(s => s.classList.remove('active'));
+
+        // แสดงหน้าที่เลือก
+        const target = document.getElementById(screenId);
+        if (target) {
+            target.classList.add('active');
+            target.scrollTop = 0;
+        }
+    }
+</script>
+
+</body>
+</html>
